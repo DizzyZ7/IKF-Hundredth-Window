@@ -1,6 +1,6 @@
 "use strict";
 /* IKF spoiler-safe public chronicle. Public episodes and relationships require editorial approval. */
-const VER="20261129-14";
+const VER="20261129-15";
 const $=id=>document.getElementById(id);
 function el(tag,cl,txt){const a=document.createElement(tag);if(cl)a.className=cl;if(txt!==undefined)a.textContent=txt;return a;}
 const anchorFallback=[
@@ -53,7 +53,7 @@ function paintDrafts(){
  if(!drafts.length){root.append(el("p","empty","Для всех добавленных глав уже указаны ссылки на Фикбук."));return;}
  for(const s of drafts){
   const card=el("article","draft-card"),left=el("div");
-  left.append(el("strong","",s.title),el("small","",s.name+" · "+s.author));
+  left.append(el("strong","",s.title),el("small","",s.name+(s.author?" · "+s.author:"")));
   const a=el("a","","Герой ↗");a.href="characters.html?id="+encodeURIComponent(characterId(s));
   card.append(left,a);
   if(["chapter-01.html","chapter-02.html"].includes(s.previewUrl)){const read=el("a","","Читать на сайте ↗");read.href=s.previewUrl;card.append(read);}

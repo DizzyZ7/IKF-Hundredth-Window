@@ -132,8 +132,8 @@
     "locationId": "mayachnaya",
     "name": "Роксана",
     "title": "История Роксаны",
-    "subtitle": "Автор: Елена · текст предоставлен для проекта ИКФ",
-    "author": "Елена",
+    "subtitle": "Авторская история · ИКФ",
+    "author": "",
     "authorUrl": "https://ficbook.net/authors/018a2809-c891-727d-aa53-867e71bbd113",
     "ficbookUrl": null,
     "previewUrl": "chapter-02.html",
@@ -174,6 +174,7 @@
           "text": "Роксана получает знакомый кремовый конверт и впервые за много лет произносит слова вслух."
         }
       ]
-    }
+    },
+    "authorNick": null
   }
 ]

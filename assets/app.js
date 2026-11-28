@@ -7,11 +7,11 @@ const demoStories=[{
  excerpt:"«Ты просто идешь познакомиться с соседом», — сказала она своему отражению. Но впервые за долгое время ей захотелось ошибиться.",
  ficbookUrl:null
 }];
-demoStories.push({"id":"roxana","characterId":"roxana","window":50,"floor":5,"location":"Альбатрос","locationId":"mayachnaya","name":"Роксана","title":"История Роксаны","subtitle":"Автор: Елена · текст предоставлен для проекта ИКФ","author":"Елена","authorUrl":"https://ficbook.net/authors/018a2809-c891-727d-aa53-867e71bbd113","ficbookUrl":null,"previewUrl":"chapter-02.html","description":"Загадочная соседка из квартиры №50, которая помнит времена, когда люди были ближе к природе. В новогодний вечер она украшает дом чарами и зажигает серебряный фонарь.","excerpt":"Истинное тепло стены не подарят, и только сердце способно согреть сердце."});
+demoStories.push({"id":"roxana","characterId":"roxana","window":50,"floor":5,"location":"Альбатрос","locationId":"mayachnaya","name":"Роксана","title":"История Роксаны","subtitle":"Авторская история · ИКФ","author":"","authorUrl":"https://ficbook.net/authors/018a2809-c891-727d-aa53-867e71bbd113","ficbookUrl":null,"previewUrl":"chapter-02.html","description":"Загадочная соседка из квартиры №50, которая помнит времена, когда люди были ближе к природе. В новогодний вечер она украшает дом чарами и зажигает серебряный фонарь.","excerpt":"Истинное тепло стены не подарят, и только сердце способно согреть сердце."});
 let stories=demoStories;
 let selectedStory=null,selectedWindow=null,lastFocus=null;
 const byId=id=>document.getElementById(id);
-const SITE_EDITION="1.4";
+const SITE_EDITION="1.5";
 const grid=byId("window-grid"),list=byId("story-grid"),dialog=byId("window-dialog");
 const storySearch=byId("story-search"),storyFilter=byId("story-filter");
 function make(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e;}
@@ -76,7 +76,9 @@ function drawStories(){
    const card=make("article","story-card"),top=make("div","story-top");
    const placeText=s.window===null?"Люсхольм":"Квартира "+s.window+" · "+floorFor(s.window)+"-й этаж";
    top.append(make("span","story-number",s.window===null?"✧":String(s.window).padStart(2,"0")),make("span","story-type",placeText));
-   card.append(top,make("h3","",s.name),make("p","",s.description),make("span","story-author","Автор: "+s.author));
+   card.append(top,make("h3","",s.name),make("p","",s.description));
+   if(s.author)card.append(make("span","story-author","Автор: "+s.author));
+   else if(s.authorUrl){const author=make("a","story-author","Профиль автора на Фикбуке ↗");author.href=s.authorUrl;author.target="_blank";author.rel="noopener noreferrer";card.append(author);}
    const actions=make("div","story-card-actions");
    const peek=make("button","story-action-brief","Кратко");peek.type="button";
    peek.setAttribute("aria-label","Кратко о персонаже "+s.name);
@@ -103,7 +105,7 @@ function displayStory(s){
  byId("dialog-number").textContent=s.window===null?"История Люсхольма":"Квартира №"+s.window+" · "+floorFor(s.window)+"-й этаж";
  byId("dialog-title").textContent=s.name;
  byId("dialog-copy").textContent=s.description+(s.excerpt?" "+s.excerpt:"");
- byId("dialog-meta").textContent="«"+s.title+"» · "+s.author;
+ byId("dialog-meta").textContent="«"+s.title+"»"+(s.author?" · "+s.author:"");
  const profileLink=byId("dialog-profile-link");
  profileLink.hidden=false;
  profileLink.href="characters.html?id="+encodeURIComponent(s.characterId||s.id);
@@ -195,7 +197,7 @@ function snow(){
 }
 async function fetchStories(){
  try{
-   const response=await fetch("./data/stories.json?v=20261129-14",{cache:"no-store"});
+   const response=await fetch("./data/stories.json?v=20261129-15",{cache:"no-store"});
    if(!response.ok)throw Error("Unavailable");
    const raw=await response.json();
    if(!Array.isArray(raw))throw Error("Invalid JSON");
