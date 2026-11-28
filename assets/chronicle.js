@@ -50,7 +50,7 @@ function paintEvents(){
 function paintDrafts(){
  const root=$("draft-list");root.replaceChildren();
  const drafts=stories.filter(s=>!validFicbook(s.ficbookUrl));
- if(!drafts.length){root.append(el("p","empty","Все добавленные главы уже опубликованы."));return;}
+ if(!drafts.length){root.append(el("p","empty","Для всех добавленных глав уже указаны ссылки на Фикбук."));return;}
  for(const s of drafts){
   const card=el("article","draft-card"),left=el("div");
   left.append(el("strong","",s.title),el("small","",s.name+" · "+s.author));
