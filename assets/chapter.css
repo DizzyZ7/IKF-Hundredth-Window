@@ -48,3 +48,26 @@ body[data-theme="light"] .chapter-paper{box-shadow:0 12px 35px #8d7b6b3a}
 @media(max-width:850px){.book-layout{grid-template-columns:minmax(0,730px);gap:17px}.reader-controls{position:static}.controls-inner{flex-direction:row;align-items:center;flex-wrap:wrap}.controls-inner p{margin-right:auto}}
 @media(max-width:550px){.reader-header{padding:19px 15px;gap:10px}.reader-header a{font-size:10px}.reader-identity span{display:none}.reader-intro{margin:45px auto 51px}.reader-intro h1{font-size:clamp(63px,15vw,82px)}.reader-lead{font-size:23px}.draft-label{font-size:9px}.book-layout{margin:0 12px}.controls-inner{padding:12px}.controls-inner p{width:100%}.chapter-paper{padding:43px 26px 55px}.chapter-paper h2{font-size:39px}.chapter-content{line-height:1.7}.reader-outro{margin:70px auto}.reader-footer{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* v1.7: accessible, non-overlapping calls to action on narrow iPhones */
+.reader-outro .reader-cta-group{
+ display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;
+ gap:16px;max-width:690px;margin:30px auto 0;
+}
+.reader-outro .reader-cta-group>a{
+ display:inline-flex;flex:1 1 245px;max-width:100%;min-height:54px;
+ align-items:center;justify-content:center;text-align:center;
+ padding:14px 19px;line-height:1.45;white-space:normal;
+ overflow-wrap:anywhere;border-radius:7px;margin:0;
+}
+.reader-outro .reader-cta-group .author-cta{
+ border:1px solid #d7b88a;background:transparent;color:#e5c79b;
+}
+.reader-outro .reader-cta-group .author-cta:hover{background:#ffffff12}
+body[data-theme="light"] .reader-outro .reader-cta-group .author-cta{color:#7d5b45;border-color:#9f856f}
+body[data-theme="light"] .reader-outro .reader-cta-group .join-cta{background:#d6aa72;color:#203341}
+@media(max-width:550px){
+ .reader-outro .reader-cta-group{flex-direction:column;align-items:stretch;gap:14px;margin:28px auto 0;padding:0 6px}
+ .reader-outro .reader-cta-group>a{flex:none;width:100%;max-width:100%;min-height:54px;padding:14px 12px}
+ .reader-footer{justify-content:center;align-items:center;gap:13px 22px;text-align:center}
+}

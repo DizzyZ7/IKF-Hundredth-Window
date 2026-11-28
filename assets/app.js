@@ -11,7 +11,7 @@ demoStories.push({"id":"roxana","characterId":"roxana","window":50,"floor":5,"lo
 let stories=demoStories;
 let selectedStory=null,selectedWindow=null,lastFocus=null;
 const byId=id=>document.getElementById(id);
-const SITE_EDITION="1.6";
+const SITE_EDITION="1.7";
 const grid=byId("window-grid"),list=byId("story-grid"),dialog=byId("window-dialog");
 const storySearch=byId("story-search"),storyFilter=byId("story-filter");
 function make(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e;}
@@ -85,7 +85,7 @@ function drawStories(){
    peek.addEventListener("click",()=>openStory(s));
    const profile=make("a","story-action-profile","Профиль ↗");
    const heroId=typeof s.characterId==="string"&&s.characterId?s.characterId:s.id;
-   profile.href="characters.html?id="+encodeURIComponent(heroId);
+   profile.href=heroId==="roxana"?"roxana.html#profile-view":"characters.html?id="+encodeURIComponent(heroId);
    profile.setAttribute("aria-label","Открыть профиль "+s.name);
    actions.append(peek,profile);card.append(actions);
    list.append(card);
@@ -108,7 +108,7 @@ function displayStory(s){
  byId("dialog-meta").textContent="«"+s.title+"»"+(s.author?" · "+s.author:"");
  const profileLink=byId("dialog-profile-link");
  profileLink.hidden=false;
- profileLink.href="characters.html?id="+encodeURIComponent(s.characterId||s.id);
+ profileLink.href=(s.characterId||s.id)==="roxana"?"roxana.html#profile-view":"characters.html?id="+encodeURIComponent(s.characterId||s.id);
  const link=byId("dialog-story-link");
  if(validFicbook(s.ficbookUrl)){link.href=s.ficbookUrl;link.textContent="Читать на Фикбуке ↗";link.target="_blank";link.rel="noopener noreferrer";}
  else if(["chapter-01.html","chapter-02.html"].includes(s.previewUrl)){link.href=s.previewUrl;link.textContent="Читать главу на сайте ↗";link.removeAttribute("target");link.removeAttribute("rel");}

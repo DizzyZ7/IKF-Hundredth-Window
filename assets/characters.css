@@ -146,3 +146,17 @@ footer{background:#0a1825;border-top:1px solid #d5bf9c29}
 /* Edition 1.6 — Ficbook-only writer credits and IKF affiliation. */
 .ikf-member-inline{display:inline-flex;align-self:flex-start;margin:0 0 15px;padding:5px 11px;border:1px solid #c9b29b;border-radius:5px;background:#f3e6d5;color:#765443;font:700 10px/1.5 Manrope,system-ui,sans-serif}
 .profile-meta .ikf-member-label{background:#714a5140;border-color:#d0a57c8a;color:#eecfa1}
+
+/* v1.7 — standalone, no-JS dossier for Roxana. */
+.standalone-hero{background:radial-gradient(ellipse at 78% 38%,#4f61724d,transparent 45%),linear-gradient(130deg,#142638,#253e51);padding:74px 0 85px}
+.standalone-hero-inner{max-width:950px}
+.standalone-hero h1{font-size:clamp(58px,7.5vw,94px);max-width:900px;margin:0 0 22px}
+.standalone-hero p:not(.eyebrow){font-size:14px;color:#cbdad4;line-height:1.9;max-width:640px;margin:0 0 27px}
+.standalone-profile #profile-view{scroll-margin-top:20px}
+.standalone-profile .profile-actions a{max-width:100%}
+@media(max-width:520px){
+ .standalone-hero{padding:45px 0 57px}
+ .standalone-hero h1{font-size:clamp(54px,12.8vw,73px);overflow-wrap:break-word}
+ .standalone-hero p:not(.eyebrow){font-size:12px}
+ .standalone-profile .profile-layout{gap:24px}
+}

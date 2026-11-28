@@ -1,6 +1,6 @@
 "use strict";
 /* IKF spoiler-safe public chronicle. Public episodes and relationships require editorial approval. */
-const VER="20261129-16";
+const VER="20261129-17";
 const $=id=>document.getElementById(id);
 function el(tag,cl,txt){const a=document.createElement(tag);if(cl)a.className=cl;if(txt!==undefined)a.textContent=txt;return a;}
 const anchorFallback=[
@@ -54,7 +54,7 @@ function paintDrafts(){
  for(const s of drafts){
   const card=el("article","draft-card"),left=el("div");
   left.append(el("strong","",s.title),el("small","",s.name+(s.author?" · "+s.author:"")));
-  const a=el("a","","Герой ↗");a.href="characters.html?id="+encodeURIComponent(characterId(s));
+  const a=el("a","","Герой ↗");a.href=characterId(s)==="roxana"?"roxana.html#profile-view":"characters.html?id="+encodeURIComponent(characterId(s));
   card.append(left,a);
   if(["chapter-01.html","chapter-02.html"].includes(s.previewUrl)){const read=el("a","","Читать на сайте ↗");read.href=s.previewUrl;card.append(read);}
   root.append(card);
@@ -70,7 +70,7 @@ function paintCharactersAndTies(){
   const mono=el("span","tie-monogram",letter);
   const group=el("div"),name=el("h3","",s.name);
   const place=el("p","",Number.isInteger(s.window)?"Квартира №"+s.window+" · «Альбатрос»":"Герой Люсхольма");
-  const link=el("a","","Открыть досье ↗");link.href="characters.html?id="+encodeURIComponent(id);
+  const link=el("a","","Открыть досье ↗");link.href=id==="roxana"?"roxana.html#profile-view":"characters.html?id="+encodeURIComponent(id);
   group.append(name,place,link);card.append(mono,group);charRoot.append(card);
  }
  const ids=new Set(chars.keys());

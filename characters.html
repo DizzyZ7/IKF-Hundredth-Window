@@ -12,8 +12,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/characters.css?v=20261129-16">
-<script src="assets/characters.js?v=20261129-16" defer></script>
+<link rel="stylesheet" href="assets/characters.css?v=20261129-17">
+<script>
+/* Preserve older shared links while the new Roxana dossier works without JS. */
+if(new URLSearchParams(window.location.search).get("id")==="roxana"){
+ window.location.replace("roxana.html#profile-view");
+}
+</script>
+<script src="assets/characters.js?v=20261129-17" defer></script>
 </head>
 <body>
 <a href="#content" class="skip-link">Перейти к содержимому</a>
@@ -30,7 +36,7 @@
    <p class="eyebrow">Литературный архив · ИКФ</p>
    <h1>Люди, которые<br><em>оставляют свет</em></h1>
    <p class="intro-lead">За каждым окном — жизнь. Здесь мы собираем истории, характеры и маленькие чудеса героев Люсхольма. Каждому автору найдется место.</p>
-   <div class="intro-cta"><a href="#directory" class="cta cta-gold">Познакомиться с героями ↓</a><a href="#profile-view" class="cta cta-quiet">Эйра и ее семья ↓</a><a href="./#stories" class="cta cta-quiet">К историям ↗</a></div>
+   <div class="intro-cta"><a href="#directory" class="cta cta-gold">Познакомиться с героями ↓</a><a href="characters.html?id=eira-lindt#profile-view" class="cta cta-quiet">Эйра и ее семья ↓</a><a href="./#stories" class="cta cta-quiet">К историям ↗</a></div>
   </div>
   <div class="intro-art" aria-hidden="true">
     <div class="roofline"></div><div class="art-window"><i class="glass-glow"></i><i class="frame-vertical"></i><i class="frame-horizontal"></i><i class="art-candle"></i></div>
@@ -45,7 +51,7 @@
   <div class="directory-grid" id="character-grid" aria-live="polite"><article class="character-tile" data-character="eira-lindt">
  <div class="tile-top"><div class="tile-initial">Э</div><span class="tile-number">№70</span></div>
  <div class="tile-body"><h3>Эйра Линдт</h3><p>Она знает все адреса Люсхольма. Почти все.</p><a class="tile-cta" href="#profile-view">Читать досье ↗</a></div>
-</article><article class="character-tile" data-character="roxana"><div class="tile-top"><div class="tile-initial">Р</div><span class="tile-number">№50</span></div><div class="tile-body"><h3>Роксана</h3><p>Она верит, что истинное тепло может подарить только сердце.</p><span class="ikf-member-inline">Автор: КараиХамато · ИКФ</span><a class="tile-cta" href="characters.html?id=roxana#profile-view">Открыть досье ↗</a></div></article></div>
+</article><article class="character-tile" data-character="roxana"><div class="tile-top"><div class="tile-initial">Р</div><span class="tile-number">№50</span></div><div class="tile-body"><h3>Роксана</h3><p>Она верит, что истинное тепло может подарить только сердце.</p><span class="ikf-member-inline">Автор: КараиХамато · ИКФ</span><a class="tile-cta" href="roxana.html#profile-view">Открыть досье ↗</a></div></article></div>
  </div>
 </section>
 <section id="profile-view" class="profile-section" aria-labelledby="profile-name">
