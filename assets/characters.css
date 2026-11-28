@@ -140,3 +140,5 @@ footer{background:#0a1825;border-top:1px solid #d5bf9c29}
 #character-grid .character-tile[data-character="eira-lindt"]{border-color:#c7a178}
 #directory{scroll-margin-top:24px}
 @media print{.profile-section{break-before:page}.profile-layout,.family-card{break-inside:avoid}}
+
+.author-ficbook{display:inline-flex;border:1px solid #e0c18e77;color:#e8c18d;padding:7px 11px;font-size:10px;border-radius:4px}
