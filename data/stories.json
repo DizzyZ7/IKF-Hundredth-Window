@@ -132,8 +132,8 @@
     "locationId": "mayachnaya",
     "name": "Роксана",
     "title": "История Роксаны",
-    "subtitle": "Авторская история · ИКФ",
-    "author": "",
+    "subtitle": "Автор: КараиХамато · участница ИКФ",
+    "author": "КараиХамато",
     "authorUrl": "https://ficbook.net/authors/018a2809-c891-727d-aa53-867e71bbd113",
     "ficbookUrl": null,
     "previewUrl": "chapter-02.html",
@@ -175,6 +175,7 @@
         }
       ]
     },
-    "authorNick": null
+    "authorNick": "КараиХамато",
+    "ikfMember": true
   }
 ]
