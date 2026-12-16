@@ -1,6 +1,6 @@
 "use strict";
 /* IKF spoiler-safe public chronicle. Public episodes and relationships require editorial approval. */
-const VER="20261129-17";
+const VER="20261216-18";
 const $=id=>document.getElementById(id);
 function el(tag,cl,txt){const a=document.createElement(tag);if(cl)a.className=cl;if(txt!==undefined)a.textContent=txt;return a;}
 const anchorFallback=[
@@ -8,7 +8,7 @@ const anchorFallback=[
  {id:"power-outage",sequence:2,title:"Когда гаснет свет",timeLabel:"В течение вечера",description:"В доме «Альбатрос» пропадает электричество.",state:"world"},
  {id:"invitations",sequence:3,title:"Неожиданные приглашения",timeLabel:"Вскоре после отключения",description:"Жильцы получают приглашения из квартиры №100.",state:"world"}
 ];
-let anchors=anchorFallback,events=[],stories=[],links=[];
+let anchors=anchorFallback,events=[],stories=IKF.stories,links=[];
 const allowedStages=new Set(["before","during","after","independent"]);
 const placeNames={mayachnaya:"Маячная улица / «Альбатрос»","fridas-bakery":"Пекарня Фриды",harbor:"Северный порт",other:"Другое место"};
 const stageNames={before:"До отключения",during:"Во время отключения",after:"После отключения",independent:"Другое время / вне основной линии"};
@@ -54,9 +54,9 @@ function paintDrafts(){
  for(const s of drafts){
   const card=el("article","draft-card"),left=el("div");
   left.append(el("strong","",s.title),el("small","",s.name+(s.author?" · "+s.author:"")));
-  const a=el("a","","Герой ↗");a.href=characterId(s)==="roxana"?"roxana.html#profile-view":"characters.html?id="+encodeURIComponent(characterId(s));
+  const a=el("a","","Герой ↗");a.href=IKF.profile(characterId(s));
   card.append(left,a);
-  if(["chapter-01.html","chapter-02.html"].includes(s.previewUrl)){const read=el("a","","Читать на сайте ↗");read.href=s.previewUrl;card.append(read);}
+  if(IKF.isChapter(s.previewUrl)){const read=el("a","","Читать на сайте ↗");read.href=s.previewUrl;card.append(read);}
   root.append(card);
  }
 }
@@ -70,7 +70,7 @@ function paintCharactersAndTies(){
   const mono=el("span","tie-monogram",letter);
   const group=el("div"),name=el("h3","",s.name);
   const place=el("p","",Number.isInteger(s.window)?"Квартира №"+s.window+" · «Альбатрос»":"Герой Люсхольма");
-  const link=el("a","","Открыть досье ↗");link.href=id==="roxana"?"roxana.html#profile-view":"characters.html?id="+encodeURIComponent(id);
+  const link=el("a","","Открыть досье ↗");link.href=IKF.profile(id);
   group.append(name,place,link);card.append(mono,group);charRoot.append(card);
  }
  const ids=new Set(chars.keys());

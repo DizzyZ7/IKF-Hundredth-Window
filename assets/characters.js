@@ -1,34 +1,32 @@
 "use strict";
 /* Character archive: local JSON, no backend or trackers. All user-facing data is text-only. */
-const DATA_VERSION="20261129-17";
+const DATA_VERSION="20261216-18";
 const $=id=>document.getElementById(id);
 function el(tag,cls,label){const a=document.createElement(tag);if(cls)a.className=cls;if(label!==undefined)a.textContent=label;return a;}
-const offline=[{"id":"eira-lindt","window":70,"title":"Там, где оставляют свет","name":"Эйра Линдт","subtitle":"Первая глава · рабочая редакция доступна на сайте","author":"ИКФ","description":"Эйра Линдт, специалист по картографии, встречает Новый год в квартире №70 с корги Кренделем и котом Шафраном. После отключения света она помогает соседям и получает письмо из несуществующей квартиры №100.","excerpt":"В Люсхольме существовала одна странная традиция. В последний вечер года жители оставляли у окон маленькие фонари.","ficbookUrl":null,"floor":7,"location":"Альбатрос","locationId":"mayachnaya","characterId":"eira-lindt","profile":{"age":28,"occupation":"Специалист по городской картографии и адресному учету","tagline":"Она знает все адреса Люсхольма. Почти все.","quote":"Иногда людям просто необходим свет. И кто-нибудь рядом.","biography":["Эйра, 28 лет, живет в квартире №70 на седьмом этаже дома «Альбатрос» по Маячной улице, 7. Работает с городскими картами и адресами, любит порядок, старые карты, крепкий чай и зимние прогулки у залива.","Спокойная с виду, ироничная, наблюдательная и немного упрямая. Эйра скрывает усталость за шутками, не всегда умеет просить помощи, но умеет заботиться о других.","У нее есть любящая семья: мама Сольвейг, папа Арвид, младшая сестра Лив и бабушка Руна. Они ждут ее к праздничному ужину. Дома с Эйрой живут корги Крендель и кот Шафран.","Когда в «Альбатросе» гаснет свет, фонарь отца продолжает гореть. Эйра помогает соседям и пытается разобраться со странным приглашением из квартиры №100."],"traits":["Наблюдательная","Ироничная","Упрямая","Заботливая","Любит порядок","Учится принимать помощь"],"moments":[{"label":"Пекарня Фриды","text":"Эйра покупает два кардамоновых узелка, но получает третий — для кого-нибудь."},{"label":"Дома с Кренделем и Шафраном","text":"В квартире №70 Эйру ждут любимые питомцы и семейные сообщения."},{"label":"Когда гаснет свет","text":"Фонарь продолжает работать, а Эйра помогает Бергу и Миккелю собрать покупки."},{"label":"Побег Шафрана","text":"Эйра обнаруживает кота на восьмом этаже и видит, как соседи зажигают окна."},{"label":"Письмо из сотой квартиры","text":"У двери появляется загадочное приглашение, а затем с вопросом о письме приходит Миккель."}],"portraitCaption":"Иллюстрация Эйры готовится","family":[{"name":"Сольвейг Линдт","relation":"Мама","age":54,"occupation":"Городская библиотека","description":"Сдержанная, любящая, временами чересчур заботливая. Ждет Эйру к новогоднему ужину."},{"name":"Арвид Линдт","relation":"Папа","age":57,"occupation":"Сигнальное оборудование северного порта","description":"Немногословный и надежный. Подарил дочери фонарь и заменил механизм на аккумуляторный."},{"name":"Лив Линдт","relation":"Младшая сестра","age":23,"occupation":"Изучает звукорежиссуру","description":"Смешливая, прямолинейная, собирает записи звуков города и помогает Эйре стать открытее."},{"name":"Руна Линдт","relation":"Бабушка","age":77,"occupation":"Бывшая почтальонка","description":"Помнит старые улицы Люсхольма и рассказы о фонарях на окнах. Ее воспоминания не всегда достоверны."}],"pets":[{"name":"Крендель","kind":"Корги","age":4,"description":"Рыже-белый пес с короткими лапами и огромными ушами. Любит людей, снег, носки и чужие пакеты."},{"name":"Шафран","kind":"Рыжий кот","age":6,"description":"Кот с янтарными глазами. Любит подоконники и тепло. Во время отключения света сбегает на восьмой этаж."}],"acquaintances":[{"name":"Фрида","relation":"Хозяйка пекарни","description":"Незаметно заботится о людях; кладет Эйре третий кардамоновый узелок."},{"name":"Господин Берг","relation":"Сосед","description":"Во время отключения света роняет пакет с апельсинами на лестнице."},{"name":"Миккель","relation":"Знакомый Эйры","description":"Помогает Бергу собрать апельсины; позднее спрашивает Эйру о загадочном письме. Возраст, фамилия и квартира не определены."}],"keepsake":{"name":"Фонарь отца","description":"Медная ножка, матовый плафон и темно-красный абажур. После замены механизма на аккумулятор светит мягким янтарно-розовым светом даже при отключении электричества."}},"previewUrl":"chapter-01.html"}];
-offline.push({"id":"roxana","characterId":"roxana","window":50,"floor":5,"location":"Альбатрос","locationId":"mayachnaya","name":"Роксана","title":"История Роксаны","subtitle":"Автор: КараиХамато · участница ИКФ","author":"КараиХамато","authorUrl":"https://ficbook.net/authors/018a2809-c891-727d-aa53-867e71bbd113","ficbookUrl":null,"previewUrl":"chapter-02.html","description":"Загадочная соседка из квартиры №50, которая помнит времена, когда люди были ближе к природе. В новогодний вечер она украшает дом чарами и зажигает серебряный фонарь.","excerpt":"Истинное тепло стены не подарят, и только сердце способно согреть сердце.","profile":{"tagline":"Девушка, которая учится снова принимать людей.","portraitCaption":"Роксана · жительница квартиры №50","quote":"А вот присутствие очень даже может быть.","biography":["Роксана живет в квартире №50 на пятом этаже дома «Альбатрос» по Маячной улице, 7. Жители почти не замечают ее, а шаги легки, словно у призрака.","Она помнит хороводы, общие праздники смены времен года и единение с природой из тех времен, что остались несколько столетий назад. Ей больно видеть, как люди разучились замечать друг друга.","Роксана умеет парить и творить волшебство. Ее корзинка хранит запахи лета и весны, она украшает живую ель ягодами, лепестками и звездами, а серебряный светильник зажигает настоящим звездным светом.","Когда в доме исчезает электричество, Роксана замечает светильники соседей. Она получает приглашение из квартиры №100 и знает, кто ее там ждет, но пока не знает, что именно ждет ее за этой дверью. Разгадка остается частью будущего финала."],"traits":["Загадочная","Печальная","Добрая","Видящая","Учится снова принимать людей"],"moments":[{"label":"Переезд в №50","text":"Роксана входит в пустую бетонную квартиру и вспоминает времена, когда люди жили ближе к природе."},{"label":"Зимние чары","text":"В украшенной живой елкой квартире появляются дары разных времен года, а фонарь наполняется звездным светом."},{"label":"Свет среди темноты","text":"После отключения электричества Роксана видит, что соседи тоже зажигают огни."},{"label":"Приглашение из №100","text":"Роксана получает знакомый кремовый конверт и впервые за много лет произносит слова вслух."}]},"authorNick":"КараиХамато","ikfMember":true});
-let stories=offline;
+let stories=IKF.stories;
 function validStory(s){return !!(s&&typeof s.id==="string"&&typeof s.name==="string"&&typeof s.title==="string"&&typeof s.author==="string"&&(s.window===null||(Number.isInteger(s.window)&&s.window>=1&&s.window<=99)));}
 function cid(s){return typeof s.characterId==="string"&&/^[a-z0-9-]{1,80}$/.test(s.characterId)?s.characterId:s.id;}
 function groups(){const out=new Map();for(const s of stories){const k=cid(s);if(!out.has(k))out.set(k,[]);out.get(k).push(s);}return out;}
 function floors(n){return Number.isInteger(n)?Math.floor((n-1)/11)+1:null;}
-function location(s){return Number.isInteger(s.window)?"Квартира №"+s.window+" · "+floors(s.window)+"-й этаж":({mayachnaya:"Маячная улица","fridas-bakery":"Пекарня Фриды",harbor:"Северный порт"}[s.locationId]||"Люсхольм");}
-function urlFor(k){return k==="roxana"?"roxana.html#profile-view":"characters.html?id="+encodeURIComponent(k)+"#profile-view";}
+function addressFor(s){return Number.isInteger(s.window)?"Квартира №"+s.window+" · "+floors(s.window)+"-й этаж":({mayachnaya:"Маячная улица","fridas-bakery":"Пекарня Фриды",harbor:"Северный порт"}[s.locationId]||"Люсхольм");}
+const urlFor=IKF.profile;
 function safeFicbook(u){return typeof u==="string"&&/^https:\/\/(www\.)?ficbook\.net\//i.test(u);}
 function firstLetter(str){return Array.from(String(str||"?").trim())[0]?.toLocaleUpperCase("ru")||"?";}
 function addTextList(parent,items,cls,limit=20){for(const item of items.slice(0,limit)){if(typeof item==="string"&&item.trim())parent.append(el("span",cls,item));}}
 function renderDirectory(){
  const root=$("character-grid");root.replaceChildren();
  const query=$("character-search").value.trim().toLocaleLowerCase("ru");
- const items=[...groups()].filter(([_,g])=>g.some(s=>[s.name,s.author,s.title,s.description].filter(Boolean).join(" ").toLocaleLowerCase("ru").includes(query)));
+ const items=[...groups()].filter(([_,g])=>g.some(s=>[s.name,s.author,s.title,s.window,s.description].filter(Boolean).join(" ").toLocaleLowerCase("ru").includes(query)));
  $("character-count").textContent="Героев: "+items.length;
  if(!items.length){root.append(el("p","empty","Пока никого не нашли. Попробуйте другое имя."));return;}
  for(const [id,entries] of items){
   const s=entries.find(x=>x.profile)||entries[0],p=s.profile||{};
-  const article=el("article","character-tile");
+  const article=el("article","character-tile");article.dataset.character=id;
   const top=el("div","tile-top");
   top.append(el("div","tile-initial",firstLetter(s.name)),el("span","tile-number",Number.isInteger(s.window)?"№"+s.window:"Люсхольм"));
   const bottom=el("div","tile-body");
   bottom.append(el("h3","",s.name),el("p","",p.tagline||s.description||"История скоро появится."));
-  if(s.ikfMember)bottom.append(el("span","ikf-member-inline","Автор: "+s.author+" · ИКФ"));
+  if(s.author)bottom.append(el("span","ikf-member-inline","Автор: "+s.author+(s.ikfMember?" · ИКФ":"")));
   const a=el("a","tile-cta","Открыть досье ↗");a.href=urlFor(id);a.setAttribute("aria-label","Открыть досье "+s.name);
   bottom.append(a);article.append(top,bottom);root.append(article);
  }
@@ -49,7 +47,7 @@ function renderProfile(id){
    const image=el("img");image.src=p.portrait;image.alt="Портрет персонажа "+s.name;image.loading="lazy";portrait.append(image);
  }
  const meta=$("profile-meta");meta.replaceChildren();
- meta.append(el("span","",location(s)));
+ meta.append(el("span","",addressFor(s)));
  if(s.author)meta.append(el("span","","Автор: "+s.author));
  if(s.ikfMember)meta.append(el("span","ikf-member-label","Участница ИКФ"));
  if(typeof s.authorUrl==="string"&&/^https:\/\/ficbook\.net\/authors\/[a-z0-9-]+$/i.test(s.authorUrl)){
@@ -67,6 +65,10 @@ function renderProfile(id){
  const home=$("profile-apartment");
  home.href=Number.isInteger(s.window)?"./#window-"+s.window:"./#places";
  home.textContent=Number.isInteger(s.window)?"Посмотреть окно №"+s.window+" ↗":"Увидеть Люсхольм ↗";
+ const read=$("profile-read");
+ read.hidden=!IKF.isChapter(s.previewUrl);
+ if(!read.hidden)read.href=s.previewUrl;
+ else read.removeAttribute("href");
  renderFamily(p);
  const moments=$("profile-moments");moments.replaceChildren();
  const items=Array.isArray(p.moments)?p.moments.filter(x=>x&&typeof x.label==="string"&&typeof x.text==="string").slice(0,8):[];
@@ -84,9 +86,8 @@ function renderProfile(id){
   card.append(el("p","",entry.description||"Новая история из Люсхольма"));
   if(safeFicbook(entry.ficbookUrl)){
    const a=el("a","","Читать на Фикбуке ↗");a.href=entry.ficbookUrl;a.target="_blank";a.rel="noopener noreferrer";card.append(a);
-  }else if(["chapter-01.html","chapter-02.html"].includes(entry.previewUrl)){
-   const a=el("a","",entry.id==="roxana"?"Читать историю Роксаны ↗":"Читать рабочую редакцию на сайте ↗");a.href=entry.previewUrl;card.append(a);
-   card.append(el("p","chapter-draft-note",entry.id==="roxana"?"Авторский текст размещен на сайте ИКФ. Ссылки на отдельную главу на Фикбуке пока нет.":"Фикбук: публикация еще не подтверждена."));
+  }else if(IKF.isChapter(entry.previewUrl)){
+   const a=el("a","","Читать главу на сайте ↗");a.href=entry.previewUrl;card.append(a);
   }else card.append(el("span","","Ссылка появится после публикации"));
   chapters.append(card);
  });

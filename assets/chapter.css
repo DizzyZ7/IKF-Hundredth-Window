@@ -71,3 +71,13 @@ body[data-theme="light"] .reader-outro .reader-cta-group .join-cta{background:#d
  .reader-outro .reader-cta-group>a{flex:none;width:100%;max-width:100%;min-height:54px;padding:14px 12px}
  .reader-footer{justify-content:center;align-items:center;gap:13px 22px;text-align:center}
 }
+
+.chapter-paper,.reader-header>a{min-width:0}
+.reader-intro h1,.chapter-paper h2,.reader-outro h2,.chapter-ending a{overflow-wrap:anywhere}
+.chapter-ending a{display:inline-block;max-width:100%;padding:8px 0}
+body[data-theme="light"] .reader-outro p{color:#594638}
+@media(max-width:550px){
+ .reader-intro h1{font-size:clamp(43px,13vw,68px)}
+ .reader-outro h2{font-size:clamp(35px,10.5vw,47px)}
+ .reader-header{flex-wrap:wrap}
+}

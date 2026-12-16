@@ -1,17 +1,9 @@
 "use strict";
 /* Public, spoiler-free storybook. Final content is not bundled before 31 December. */
-const demoStories=[{
- id:"eira-lindt",window:70,floor:7,location:"Альбатрос",title:"Там, где оставляют свет",
- name:"Эйра Линдт",subtitle:"Первая глава · готовится к публикации",author:"ИКФ",
- description:"Эйра работает с картами и точно знает: в «Альбатросе» 99 квартир. Кто пригласил ее в сотую?",
- excerpt:"«Ты просто идешь познакомиться с соседом», — сказала она своему отражению. Но впервые за долгое время ей захотелось ошибиться.",
- ficbookUrl:null
-}];
-demoStories.push({"id":"roxana","characterId":"roxana","window":50,"floor":5,"location":"Альбатрос","locationId":"mayachnaya","name":"Роксана","title":"История Роксаны","subtitle":"Автор: КараиХамато · участница ИКФ","author":"КараиХамато","authorUrl":"https://ficbook.net/authors/018a2809-c891-727d-aa53-867e71bbd113","ficbookUrl":null,"previewUrl":"chapter-02.html","description":"Загадочная соседка из квартиры №50, которая помнит времена, когда люди были ближе к природе. В новогодний вечер она украшает дом чарами и зажигает серебряный фонарь.","excerpt":"Истинное тепло стены не подарят, и только сердце способно согреть сердце.","authorNick":"КараиХамато","ikfMember":true});
-let stories=demoStories;
+let stories=IKF.stories;
 let selectedStory=null,selectedWindow=null,lastFocus=null;
 const byId=id=>document.getElementById(id);
-const SITE_EDITION="1.7";
+const SITE_EDITION="1.8";
 const grid=byId("window-grid"),list=byId("story-grid"),dialog=byId("window-dialog");
 const storySearch=byId("story-search"),storyFilter=byId("story-filter");
 function make(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e;}
@@ -65,7 +57,7 @@ function storyMatches(s,term,place){
  if(place==="city"&&s.window!==null)return false;
  if(["mayachnaya","fridas-bakery","harbor"].includes(place)&&s.locationId!==place)return false;
  if(!term)return true;
- return [s.name,s.author,s.title,s.description,s.subtitle,s.location,getLocationTitle(s.locationId)].filter(Boolean).join(" ").toLocaleLowerCase("ru").includes(term);
+ return [s.name,s.author,s.title,s.window,s.description,s.subtitle,s.location,getLocationTitle(s.locationId)].filter(Boolean).join(" ").toLocaleLowerCase("ru").includes(term);
 }
 function drawStories(){
  list.replaceChildren();
@@ -85,7 +77,7 @@ function drawStories(){
    peek.addEventListener("click",()=>openStory(s));
    const profile=make("a","story-action-profile","Профиль ↗");
    const heroId=typeof s.characterId==="string"&&s.characterId?s.characterId:s.id;
-   profile.href=heroId==="roxana"?"roxana.html#profile-view":"characters.html?id="+encodeURIComponent(heroId);
+   profile.href=IKF.profile(heroId);
    profile.setAttribute("aria-label","Открыть профиль "+s.name);
    actions.append(peek,profile);card.append(actions);
    list.append(card);
@@ -108,10 +100,10 @@ function displayStory(s){
  byId("dialog-meta").textContent="«"+s.title+"»"+(s.author?" · "+s.author:"");
  const profileLink=byId("dialog-profile-link");
  profileLink.hidden=false;
- profileLink.href=(s.characterId||s.id)==="roxana"?"roxana.html#profile-view":"characters.html?id="+encodeURIComponent(s.characterId||s.id);
+ profileLink.href=IKF.profile(s.characterId||s.id);
  const link=byId("dialog-story-link");
  if(validFicbook(s.ficbookUrl)){link.href=s.ficbookUrl;link.textContent="Читать на Фикбуке ↗";link.target="_blank";link.rel="noopener noreferrer";}
- else if(["chapter-01.html","chapter-02.html"].includes(s.previewUrl)){link.href=s.previewUrl;link.textContent="Читать главу на сайте ↗";link.removeAttribute("target");link.removeAttribute("rel");}
+ else if(IKF.isChapter(s.previewUrl)){link.href=s.previewUrl;link.textContent="Читать главу на сайте ↗";link.removeAttribute("target");link.removeAttribute("rel");}
  else {link.href="#stories";link.textContent="Глава скоро появится";link.removeAttribute("target");link.removeAttribute("rel");}
  updateLightControl(s.window);
  const choices=byId("dialog-stories");choices.replaceChildren();
@@ -197,7 +189,7 @@ function snow(){
 }
 async function fetchStories(){
  try{
-   const response=await fetch("./data/stories.json?v=20261129-16",{cache:"no-store"});
+   const response=await fetch("./data/stories.json?v=20261216-18",{cache:"no-store"});
    if(!response.ok)throw Error("Unavailable");
    const raw=await response.json();
    if(!Array.isArray(raw))throw Error("Invalid JSON");
