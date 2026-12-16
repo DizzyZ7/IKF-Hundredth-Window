@@ -78,8 +78,10 @@ function drawStories(){
     read.href=s.previewUrl;card.append(read);
    }
    card.append(make("p","",s.description));
-   if(s.author)card.append(make("span","story-author","Автор: "+s.author+(s.ikfMember?" · ИКФ":"")));
-   else if(s.authorUrl){const author=make("a","story-author","Профиль автора на Фикбуке ↗");author.href=s.authorUrl;author.target="_blank";author.rel="noopener noreferrer";card.append(author);}
+   const credit=make("div","story-author");
+   appendAuthor(credit,s,"Автор: ");
+   if(s.ikfMember)credit.append(" · ИКФ");
+   if(credit.hasChildNodes())card.append(credit);
    const actions=make("div","story-card-actions");
    const peek=make("button","story-action-brief","Кратко");peek.type="button";
    peek.setAttribute("aria-label","Кратко о персонаже "+s.name);
@@ -101,12 +103,21 @@ function drawStories(){
  }
 }
 function validFicbook(u){return typeof u==="string"&&/^https:\/\/(www\.)?ficbook\.net\//i.test(u);}
+function appendAuthor(container,s,prefix){
+ if(typeof s.authorUrl==="string"&&/^https:\/\/ficbook\.net\/authors\/[a-z0-9-]+\/?$/i.test(s.authorUrl)){
+  const a=make("a","",s.author?s.author+" на Фикбуке ↗":"Профиль автора на Фикбуке ↗");
+  a.href=s.authorUrl;a.target="_blank";a.rel="noopener noreferrer";
+  container.append(s.author?prefix:"",a);
+ }else if(s.author)container.append(prefix+s.author);
+}
 function displayStory(s){
  selectedStory=s;
  byId("dialog-number").textContent=s.window===null?"История Люсхольма":"Квартира №"+s.window+" · "+floorFor(s.window)+"-й этаж";
  byId("dialog-title").textContent=s.name;
  byId("dialog-copy").textContent=s.description+(s.excerpt?" "+s.excerpt:"");
- byId("dialog-meta").textContent="«"+s.title+"»"+(s.author?" · "+s.author:"");
+ const meta=byId("dialog-meta");
+ meta.textContent="«"+s.title+"»";
+ appendAuthor(meta,s," · ");
  const profileLink=byId("dialog-profile-link");
  profileLink.hidden=false;
  profileLink.href=IKF.profile(s.characterId||s.id);
@@ -198,7 +209,7 @@ function snow(){
 }
 async function fetchStories(){
  try{
-   const response=await fetch("./data/stories.json?v=20261216-191",{cache:"no-store"});
+   const response=await fetch("./data/stories.json?v=20261216-192",{cache:"no-store"});
    if(!response.ok)throw Error("Unavailable");
    const raw=await response.json();
    if(!Array.isArray(raw))throw Error("Invalid JSON");
