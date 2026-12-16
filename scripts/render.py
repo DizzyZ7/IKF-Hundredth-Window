@@ -11,7 +11,7 @@ changes = {}
 
 
 def insert(page, start, end, content):
-    text = (ROOT / page).read_text(encoding="utf-8")
+    text = changes.get(page) or (ROOT / page).read_text(encoding="utf-8")
     a = text.index(start) + len(start)
     b = text.index(end, a)
     changes[page] = text[:a] + content + text[b:]
@@ -46,6 +46,7 @@ def chapter(story):
 
 tiles, booklet, links = [], [], []
 seen, pages = set(), set()
+profile_pages = {}
 for story in stories:
     hero = story.get("characterId", story["id"])
     assert re.fullmatch("[a-z0-9-]+", hero)
@@ -70,6 +71,7 @@ for story in stories:
     url = story.get("profilePage", "characters.html")
     assert re.fullmatch(r'[a-z0-9-]+\.html', url)
     if url != "characters.html":
+        profile_pages[hero] = url
         profile = (ROOT / url).read_text(encoding="utf-8")
         assert f'id="profile-name">{name}<' in profile and f'href="{page}"' in profile
         assert f'href="./#window-{number}"' in profile and author in profile
@@ -80,6 +82,7 @@ for story in stories:
                  f'<div class="tile-body"><h3>{name}</h3><p>{tagline}</p>'
                  f'<span class="ikf-member-inline">Автор: {byline}</span>'
                  f'<a class="tile-cta" href="{url}#profile-view" aria-label="Открыть досье {name}">Открыть досье ↗</a></div></article>')
+insert("characters.html", "const profilePages=", ";", json.dumps(profile_pages, separators=(",", ":")))
 insert("characters.html", 'id="character-grid" aria-live="polite">', '</div>\n </div>\n</section>', '\n'+'\n'.join(tiles)+'\n')
 insert("print.html", 'id="print-stories" aria-live="polite">', '</div>\n', '\n'+'\n'.join(booklet)+'\n')
 insert("index.html", 'id="story-grid">', '</div>', '<noscript>'+'\n'.join(links)+'</noscript>')

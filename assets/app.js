@@ -3,7 +3,7 @@
 let stories=IKF.stories;
 let selectedStory=null,selectedWindow=null,lastFocus=null;
 const byId=id=>document.getElementById(id);
-const SITE_EDITION="1.8";
+const SITE_EDITION="1.9";
 const grid=byId("window-grid"),list=byId("story-grid"),dialog=byId("window-dialog");
 const storySearch=byId("story-search"),storyFilter=byId("story-filter");
 function make(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e;}
@@ -68,7 +68,12 @@ function drawStories(){
    const card=make("article","story-card"),top=make("div","story-top");
    const placeText=s.window===null?"Люсхольм":"Квартира "+s.window+" · "+floorFor(s.window)+"-й этаж";
    top.append(make("span","story-number",s.window===null?"✧":String(s.window).padStart(2,"0")),make("span","story-type",placeText));
-   card.append(top,make("h3","",s.name),make("p","",s.description));
+   card.append(top,make("h3","",s.name));
+   if(IKF.isChapter(s.previewUrl)){
+    const read=make("a","story-title",s.title+" ↗");
+    read.href=s.previewUrl;card.append(read);
+   }
+   card.append(make("p","",s.description));
    if(s.author)card.append(make("span","story-author","Автор: "+s.author+(s.ikfMember?" · ИКФ":"")));
    else if(s.authorUrl){const author=make("a","story-author","Профиль автора на Фикбуке ↗");author.href=s.authorUrl;author.target="_blank";author.rel="noopener noreferrer";card.append(author);}
    const actions=make("div","story-card-actions");
@@ -189,7 +194,7 @@ function snow(){
 }
 async function fetchStories(){
  try{
-   const response=await fetch("./data/stories.json?v=20261216-18",{cache:"no-store"});
+   const response=await fetch("./data/stories.json?v=20261216-19",{cache:"no-store"});
    if(!response.ok)throw Error("Unavailable");
    const raw=await response.json();
    if(!Array.isArray(raw))throw Error("Invalid JSON");

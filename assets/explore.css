@@ -56,3 +56,13 @@
 .chapter-read-action{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:22px}
 .chapter-read-action span{color:#805e52;font-size:11px}
 @media(max-width:550px){.chapter-read-action{flex-direction:column;align-items:stretch}.chapter-read-action .btn{width:100%}}
+
+.story-card .story-title{align-self:flex-start;display:block;position:relative;z-index:2;max-width:100%;margin:0 0 10px;padding:4px 0;color:#884d37;font:800 13px/1.5 Manrope,system-ui,sans-serif;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c49c7a}
+.story-card .story-title:hover{color:#60301d;text-decoration-color:currentColor}
+.story-card:not(.empty)::before,.story-card:not(.empty)::after{display:none}
+.story-card h3{overflow-wrap:anywhere}
+.story-card-actions{flex-wrap:wrap}
+@media(min-width:960px){
+ .story-grid:has(>.story-card:nth-child(4):last-child),.story-grid:has(>.empty:nth-child(5):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .story-grid>.empty:nth-child(5):last-child{grid-column:1/-1;min-height:auto}
+}
