@@ -82,6 +82,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .window:after{height:2px;top:46%;left:0;right:0}
 .window.lit{background:linear-gradient(125deg,#ffecad,#e5ab69 76%,#bf7c52);box-shadow:inset 0 0 6px #fff0b2,0 0 7px #edbb7a55}
 .window.featured:not(.eira-home){box-shadow:0 0 14px #ffe1a088, inset 0 0 6px #fff1c4}
+.window.featured[data-light="gold"]{
+ border-color:#ffdc54;
+ background:radial-gradient(ellipse at 48% 38%,#fffbd0 0%,#ffe342 38%,#ffc400 68%,#db8800 100%);
+ box-shadow:inset 0 0 4px #fff3a0,0 0 5px 1px #ffcf22d9,0 0 13px 2px #ffbf0066;
+}
+.window[data-light="gold"]:before,.window[data-light="gold"]:after{background:#835016a6}
 .window.eira-home{border-color:#e8a397;background:linear-gradient(145deg,#ffe3bb,#df9387 64%,#aa5163);box-shadow:0 0 7px 2px #d56b77aa,0 0 19px 4px #d98b7899}
 .window:hover,.window:focus-visible{transform:scale(1.24);z-index:8;border-color:#ffe4b6}
 .window:disabled{cursor:default}
