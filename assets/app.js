@@ -3,7 +3,7 @@
 let stories=IKF.stories;
 let selectedStory=null,selectedWindow=null,lastFocus=null;
 const byId=id=>document.getElementById(id);
-const SITE_EDITION="1.10";
+const SITE_EDITION="1.10.1";
 const grid=byId("window-grid"),list=byId("story-grid"),dialog=byId("window-dialog");
 const storySearch=byId("story-search"),storyFilter=byId("story-filter");
 function make(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e;}
@@ -41,9 +41,17 @@ function drawHouse(){
      const n=(floor-1)*11+i;const resident=storiesAt(n);
      const button=make("button","window");button.type="button";button.dataset.window=String(n);
      button.title="Квартира №"+n+", "+floor+"-й этаж"+(resident.length?" — "+resident.map(x=>x.name).join(", "):"");
-     if(resident.some(story=>story.windowLight==="gold")){
+     const source=resident.find(story=>story.windowLight);
+     const light=source?.windowLight;
+     if(light==="gold"){
        button.dataset.light="gold";
        button.title+=" · золотой свет";
+     }else if(typeof light==="string"&&/^#[0-9a-f]{6}$/i.test(light)){
+       button.dataset.light="custom";
+       button.style.setProperty("--window-light",light);
+       button.style.setProperty("--window-glow",light+"80");
+       const color=source.windowLightName;
+       if(color)button.title+=" · "+color+" свет";
      }
      button.setAttribute("aria-label",button.title);
      if(isWindowLit(n))button.classList.add("lit");
@@ -209,7 +217,7 @@ function snow(){
 }
 async function fetchStories(){
  try{
-   const response=await fetch("./data/stories.json?v=20261217-110",{cache:"no-store"});
+   const response=await fetch("./data/stories.json?v=20261217-1101",{cache:"no-store"});
    if(!response.ok)throw Error("Unavailable");
    const raw=await response.json();
    if(!Array.isArray(raw))throw Error("Invalid JSON");

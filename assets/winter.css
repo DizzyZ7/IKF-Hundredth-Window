@@ -82,6 +82,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .window:after{height:2px;top:46%;left:0;right:0}
 .window.lit{background:linear-gradient(125deg,#ffecad,#e5ab69 76%,#bf7c52);box-shadow:inset 0 0 6px #fff0b2,0 0 7px #edbb7a55}
 .window.featured:not(.eira-home){box-shadow:0 0 14px #ffe1a088, inset 0 0 6px #fff1c4}
+.window.featured[data-light="custom"]{
+ border-color:var(--window-light);
+ background:var(--window-light);
+ box-shadow:0 0 5px 1px var(--window-light),0 0 14px 3px var(--window-glow);
+}
 .window.featured[data-light="gold"]{
  border-color:#ffdc54;
  background:radial-gradient(ellipse at 48% 38%,#fffbd0 0%,#ffe342 38%,#ffc400 68%,#db8800 100%);
