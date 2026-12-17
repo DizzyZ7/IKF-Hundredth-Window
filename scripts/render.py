@@ -44,6 +44,15 @@ def chapter(story):
            '\n' + '\n'.join(result) + '\n')
 
 
+def check_author_link(story, path):
+    """Keep author profiles separate from links to individual works."""
+    url = story.get("authorUrl")
+    text = changes.get(path) or (ROOT / path).read_text(encoding="utf-8")
+    profiles = re.findall(r'href="(https://ficbook[.]net/authors/[^"]*)"', text)
+    if profiles != ([url] if url else []):
+        raise ValueError(f"{path}: author links {profiles!r} differ from authorUrl {url!r}")
+
+
 tiles, booklet, links = [], [], []
 seen, pages = set(), set()
 profile_pages = {}
@@ -56,11 +65,17 @@ for story in stories:
         assert story.get("floor", (number-1)//11+1) == (number-1)//11+1
     name, author, title, summary = [escape(story[k]) for k in ("name", "author", "title", "description")]
     label = f'№{number}' if number else "Люсхольм"
+    author_url = story.get("authorUrl")
+    if author_url and not re.fullmatch(r"https://ficbook[.]net/authors/[a-zA-Z0-9-]+/?", author_url):
+        raise ValueError(f"{hero}: invalid Ficbook author URL")
+    if "/authors/" in (story.get("ficbookUrl") or ""):
+        raise ValueError(f"{hero}: use authorUrl for Ficbook profiles")
     page = story.get("previewUrl")
     if page:
         assert page not in pages
         pages.add(page)
         chapter(story)
+        check_author_link(story, page)
         links.append(f'<p><a href="{page}">{title} · {name} · {author} ↗</a></p>')
     location = f'квартира {label}' if number else label
     booklet.append(f'<article><span class="story-number">{number or "—"}</span><div><h3>{name}</h3>'
@@ -72,15 +87,23 @@ for story in stories:
     assert re.fullmatch(r'[a-z0-9-]+\.html', url)
     if url != "characters.html":
         profile_pages[hero] = url
+        check_author_link(story, url)
         profile = (ROOT / url).read_text(encoding="utf-8")
         assert f'id="profile-name">{name}<' in profile and f'href="{page}"' in profile
         assert f'href="./#window-{number}"' in profile and author in profile
     byline = author + (" · ИКФ" if story.get("ikfMember") else "")
+    if author_url:
+        credit = (f'<a class="ikf-member-inline" href="{author_url}" target="_blank" '
+                  f'rel="noopener noreferrer">{author} на Фикбуке ↗</a>')
+        if story.get("ikfMember"):
+            credit += '<span class="ikf-member-inline">Участница ИКФ</span>'
+    else:
+        credit = f'<span class="ikf-member-inline">Автор: {byline}</span>'
     tagline = escape(story.get("profile", {}).get("tagline", story["description"]))
     tiles.append(f'<article class="character-tile" data-character="{hero}">'
                  f'<div class="tile-top"><div class="tile-initial">{name[0]}</div><span class="tile-number">{label}</span></div>'
                  f'<div class="tile-body"><h3>{name}</h3><p>{tagline}</p>'
-                 f'<span class="ikf-member-inline">Автор: {byline}</span>'
+                 f'{credit}'
                  f'<a class="tile-cta" href="{url}#profile-view" aria-label="Открыть досье {name}">Открыть досье ↗</a></div></article>')
 insert("characters.html", "const profilePages=", ";", json.dumps(profile_pages, separators=(",", ":")))
 insert("characters.html", 'id="character-grid" aria-live="polite">', '</div>\n </div>\n</section>', '\n'+'\n'.join(tiles)+'\n')

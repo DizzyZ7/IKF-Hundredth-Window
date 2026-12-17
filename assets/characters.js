@@ -1,6 +1,6 @@
 "use strict";
 /* Character archive: local JSON, no backend or trackers. All user-facing data is text-only. */
-const DATA_VERSION="20261217-111";
+const DATA_VERSION="20261217-1111";
 const $=id=>document.getElementById(id);
 function el(tag,cls,label){const a=document.createElement(tag);if(cls)a.className=cls;if(label!==undefined)a.textContent=label;return a;}
 let stories=IKF.stories;
@@ -10,6 +10,7 @@ function groups(){const out=new Map();for(const s of stories){const k=cid(s);if(
 function floors(n){return Number.isInteger(n)?Math.floor((n-1)/11)+1:null;}
 function addressFor(s){return Number.isInteger(s.window)?"Квартира №"+s.window+" · "+floors(s.window)+"-й этаж":({mayachnaya:"Маячная улица","fridas-bakery":"Пекарня Фриды",harbor:"Северный порт"}[s.locationId]||"Люсхольм");}
 const urlFor=IKF.profile;
+function isAuthorUrl(u){return typeof u==="string"&&/^https:\/\/ficbook\.net\/authors\/[a-z0-9-]+\/?$/i.test(u);}
 function safeFicbook(u){return typeof u==="string"&&/^https:\/\/(www\.)?ficbook\.net\//i.test(u);}
 function firstLetter(str){return Array.from(String(str||"?").trim())[0]?.toLocaleUpperCase("ru")||"?";}
 function addTextList(parent,items,cls,limit=20){for(const item of items.slice(0,limit)){if(typeof item==="string"&&item.trim())parent.append(el("span",cls,item));}}
@@ -26,7 +27,15 @@ function renderDirectory(){
   top.append(el("div","tile-initial",firstLetter(s.name)),el("span","tile-number",Number.isInteger(s.window)?"№"+s.window:"Люсхольм"));
   const bottom=el("div","tile-body");
   bottom.append(el("h3","",s.name),el("p","",p.tagline||s.description||"История скоро появится."));
-  if(s.author)bottom.append(el("span","ikf-member-inline","Автор: "+s.author+(s.ikfMember?" · ИКФ":"")));
+  if(s.author){
+   const byline=s.author+(s.ikfMember?" · ИКФ":"");
+   if(isAuthorUrl(s.authorUrl)){
+    const credit=el("a","ikf-member-inline",s.author+" на Фикбуке ↗");
+    credit.href=s.authorUrl;credit.target="_blank";credit.rel="noopener noreferrer";
+    bottom.append(credit);
+    if(s.ikfMember)bottom.append(el("span","ikf-member-inline","Участница ИКФ"));
+   }else bottom.append(el("span","ikf-member-inline","Автор: "+byline));
+  }
   const a=el("a","tile-cta","Открыть досье ↗");a.href=urlFor(id);a.setAttribute("aria-label","Открыть досье "+s.name);
   bottom.append(a);article.append(top,bottom);root.append(article);
  }
@@ -50,7 +59,7 @@ function renderProfile(id){
  meta.append(el("span","",addressFor(s)));
  if(s.author)meta.append(el("span","","Автор: "+s.author));
  if(s.ikfMember)meta.append(el("span","ikf-member-label","Участница ИКФ"));
- if(typeof s.authorUrl==="string"&&/^https:\/\/ficbook\.net\/authors\/[a-z0-9-]+$/i.test(s.authorUrl)){
+ if(isAuthorUrl(s.authorUrl)){
   const a=el("a","author-ficbook","Профиль автора на Фикбуке ↗");a.href=s.authorUrl;a.target="_blank";a.rel="noopener noreferrer";meta.append(a);
  }
  if(Number.isInteger(p.age)&&p.age>=0&&p.age<=120)meta.append(el("span","",p.age+" лет"));
