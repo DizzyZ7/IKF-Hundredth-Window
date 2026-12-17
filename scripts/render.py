@@ -66,7 +66,7 @@ for story in stories:
     name, author, title, summary = [escape(story[k]) for k in ("name", "author", "title", "description")]
     label = f'№{number}' if number else "Люсхольм"
     author_url = story.get("authorUrl")
-    if author_url and not re.fullmatch(r"https://ficbook[.]net/authors/[a-zA-Z0-9-]+/?", author_url):
+    if author_url and not re.fullmatch(r"https://ficbook[.]net/authors/[a-zA-Z0-9-]+/?(?:#content)?", author_url):
         raise ValueError(f"{hero}: invalid Ficbook author URL")
     if "/authors/" in (story.get("ficbookUrl") or ""):
         raise ValueError(f"{hero}: use authorUrl for Ficbook profiles")

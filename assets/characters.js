@@ -1,6 +1,6 @@
 "use strict";
 /* Character archive: local JSON, no backend or trackers. All user-facing data is text-only. */
-const DATA_VERSION="20261217-1111";
+const DATA_VERSION="20261217-112";
 const $=id=>document.getElementById(id);
 function el(tag,cls,label){const a=document.createElement(tag);if(cls)a.className=cls;if(label!==undefined)a.textContent=label;return a;}
 let stories=IKF.stories;
@@ -10,14 +10,14 @@ function groups(){const out=new Map();for(const s of stories){const k=cid(s);if(
 function floors(n){return Number.isInteger(n)?Math.floor((n-1)/11)+1:null;}
 function addressFor(s){return Number.isInteger(s.window)?"Квартира №"+s.window+" · "+floors(s.window)+"-й этаж":({mayachnaya:"Маячная улица","fridas-bakery":"Пекарня Фриды",harbor:"Северный порт"}[s.locationId]||"Люсхольм");}
 const urlFor=IKF.profile;
-function isAuthorUrl(u){return typeof u==="string"&&/^https:\/\/ficbook\.net\/authors\/[a-z0-9-]+\/?$/i.test(u);}
+function isAuthorUrl(u){return typeof u==="string"&&/^https:\/\/ficbook\.net\/authors\/[a-z0-9-]+\/?(?:#content)?$/i.test(u);}
 function safeFicbook(u){return typeof u==="string"&&/^https:\/\/(www\.)?ficbook\.net\//i.test(u);}
 function firstLetter(str){return Array.from(String(str||"?").trim())[0]?.toLocaleUpperCase("ru")||"?";}
 function addTextList(parent,items,cls,limit=20){for(const item of items.slice(0,limit)){if(typeof item==="string"&&item.trim())parent.append(el("span",cls,item));}}
 function renderDirectory(){
  const root=$("character-grid");root.replaceChildren();
  const query=$("character-search").value.trim().toLocaleLowerCase("ru");
- const items=[...groups()].filter(([_,g])=>g.some(s=>[s.name,s.author,s.title,s.window,s.description,...(Array.isArray(s.profile?.family)?s.profile.family.map(person=>person?.name):[])].filter(Boolean).join(" ").toLocaleLowerCase("ru").includes(query)));
+ const items=[...groups()].filter(([_,g])=>g.some(s=>[s.name,s.author,s.title,s.window,s.description,...[s.profile?.family,s.profile?.acquaintances].flatMap(group=>Array.isArray(group)?group.map(person=>person?.name):[])].filter(Boolean).join(" ").toLocaleLowerCase("ru").includes(query)));
  $("character-count").textContent="Героев: "+items.length;
  if(!items.length){root.append(el("p","empty","Пока никого не нашли. Попробуйте другое имя."));return;}
  for(const [id,entries] of items){

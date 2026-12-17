@@ -3,7 +3,7 @@
 let stories=IKF.stories;
 let selectedStory=null,selectedWindow=null,lastFocus=null;
 const byId=id=>document.getElementById(id);
-const SITE_EDITION="1.11.1";
+const SITE_EDITION="1.12";
 const grid=byId("window-grid"),list=byId("story-grid"),dialog=byId("window-dialog");
 const storySearch=byId("story-search"),storyFilter=byId("story-filter");
 function make(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e;}
@@ -68,7 +68,7 @@ function storyMatches(s,term,place){
  if(place==="city"&&s.window!==null)return false;
  if(["mayachnaya","fridas-bakery","harbor"].includes(place)&&s.locationId!==place)return false;
  if(!term)return true;
- return [s.name,s.author,s.title,s.window,s.description,...(Array.isArray(s.profile?.family)?s.profile.family.map(person=>person?.name):[]),s.subtitle,s.location,getLocationTitle(s.locationId)].filter(Boolean).join(" ").toLocaleLowerCase("ru").includes(term);
+ return [s.name,s.author,s.title,s.window,s.description,...[s.profile?.family,s.profile?.acquaintances].flatMap(group=>Array.isArray(group)?group.map(person=>person?.name):[]),s.subtitle,s.location,getLocationTitle(s.locationId)].filter(Boolean).join(" ").toLocaleLowerCase("ru").includes(term);
 }
 function drawStories(){
  list.replaceChildren();
@@ -111,7 +111,7 @@ function drawStories(){
 }
 function validFicbook(u){return typeof u==="string"&&/^https:\/\/(www\.)?ficbook\.net\//i.test(u);}
 function appendAuthor(container,s,prefix){
- if(typeof s.authorUrl==="string"&&/^https:\/\/ficbook\.net\/authors\/[a-z0-9-]+\/?$/i.test(s.authorUrl)){
+ if(typeof s.authorUrl==="string"&&/^https:\/\/ficbook\.net\/authors\/[a-z0-9-]+\/?(?:#content)?$/i.test(s.authorUrl)){
   const a=make("a","",s.author?s.author+" на Фикбуке ↗":"Профиль автора на Фикбуке ↗");
   a.href=s.authorUrl;a.target="_blank";a.rel="noopener noreferrer";
   container.append(s.author?prefix:"",a);
@@ -215,7 +215,7 @@ function snow(){
 }
 async function fetchStories(){
  try{
-   const response=await fetch("./data/stories.json?v=20261217-1111",{cache:"no-store"});
+   const response=await fetch("./data/stories.json?v=20261217-112",{cache:"no-store"});
    if(!response.ok)throw Error("Unavailable");
    const raw=await response.json();
    if(!Array.isArray(raw))throw Error("Invalid JSON");
