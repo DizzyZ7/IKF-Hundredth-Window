@@ -1,6 +1,6 @@
 "use strict";
 /* Character archive: local JSON, no backend or trackers. All user-facing data is text-only. */
-const DATA_VERSION="20261217-110";
+const DATA_VERSION="20261217-111";
 const $=id=>document.getElementById(id);
 function el(tag,cls,label){const a=document.createElement(tag);if(cls)a.className=cls;if(label!==undefined)a.textContent=label;return a;}
 let stories=IKF.stories;
@@ -143,7 +143,7 @@ async function start(){
  const id=new URLSearchParams(window.location.search).get("id");
  if(id&&/^[a-z0-9-]{1,80}$/.test(id))renderProfile(id);
  else if(id)renderProfile("not-found");
- else renderProfile("eira-lindt");
+
 }
 $("character-search").addEventListener("input",renderDirectory);
 snow();start();

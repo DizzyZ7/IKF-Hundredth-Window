@@ -3,7 +3,7 @@
 let stories=IKF.stories;
 let selectedStory=null,selectedWindow=null,lastFocus=null;
 const byId=id=>document.getElementById(id);
-const SITE_EDITION="1.10.1";
+const SITE_EDITION="1.11";
 const grid=byId("window-grid"),list=byId("story-grid"),dialog=byId("window-dialog");
 const storySearch=byId("story-search"),storyFilter=byId("story-filter");
 function make(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e;}
@@ -12,7 +12,7 @@ const lights=new Set(readLights());
 function saveLights(){try{localStorage.setItem("ikf-window-lights-v1",JSON.stringify([...lights]))}catch{}}
 function floorFor(number){return Math.floor((number-1)/11)+1;}
 function storiesAt(number){return stories.filter(s=>s.window===number);}
-function naturalLight(number){return (number*37+19)%13<5||number===70;}
+function naturalLight(number){return (number*37+19)%13<5;}
 // A window is visually illuminated by its initial state, its resident story, or a visitor.
 function isWindowLit(number){return naturalLight(number)||storiesAt(number).length>0||lights.has(number);}
 function updateLightControl(number){
@@ -43,9 +43,9 @@ function drawHouse(){
      button.title="Квартира №"+n+", "+floor+"-й этаж"+(resident.length?" — "+resident.map(x=>x.name).join(", "):"");
      const source=resident.find(story=>story.windowLight);
      const light=source?.windowLight;
-     if(light==="gold"){
-       button.dataset.light="gold";
-       button.title+=" · золотой свет";
+     if(light==="gold"||light==="rose"){
+       button.dataset.light=light;
+       button.title+=light==="gold"?" · золотой свет":" · розово-золотой свет";
      }else if(typeof light==="string"&&/^#[0-9a-f]{6}$/i.test(light)){
        button.dataset.light="custom";
        button.style.setProperty("--window-light",light);
@@ -56,7 +56,6 @@ function drawHouse(){
      button.setAttribute("aria-label",button.title);
      if(isWindowLit(n))button.classList.add("lit");
      if(resident.length)button.classList.add("featured");
-     if(n===70)button.classList.add("eira-home");
      if(lights.has(n))button.classList.add("user-lit");
      button.addEventListener("click",()=>openApartment(n));
      row.append(button);
@@ -187,7 +186,6 @@ byId("dialog-share").addEventListener("click",async()=>{
  try{await navigator.clipboard.writeText(address);byId("share-notice").textContent="Ссылка на окно скопирована";}
  catch{byId("share-notice").textContent="Ссылка: "+address;}
 });
-byId("hero-eira").addEventListener("click",()=>openApartment(70));
 byId("window-finder").addEventListener("submit",e=>{
  e.preventDefault();
  const field=byId("window-number");
@@ -217,7 +215,7 @@ function snow(){
 }
 async function fetchStories(){
  try{
-   const response=await fetch("./data/stories.json?v=20261217-1101",{cache:"no-store"});
+   const response=await fetch("./data/stories.json?v=20261217-111",{cache:"no-store"});
    if(!response.ok)throw Error("Unavailable");
    const raw=await response.json();
    if(!Array.isArray(raw))throw Error("Invalid JSON");
