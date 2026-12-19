@@ -1,6 +1,6 @@
 "use strict";
 /* IKF spoiler-safe public chronicle. Public episodes and relationships require editorial approval. */
-const VER="20261217-112";
+const VER="20261219-113";
 const $=id=>document.getElementById(id);
 function el(tag,cl,txt){const a=document.createElement(tag);if(cl)a.className=cl;if(txt!==undefined)a.textContent=txt;return a;}
 const anchorFallback=[

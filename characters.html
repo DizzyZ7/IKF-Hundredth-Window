@@ -12,18 +12,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/characters.css?v=20261217-112">
+<link rel="stylesheet" href="assets/characters.css?v=20261219-113">
 <script>
 // Older static links to the first dossier used the fragment alone.
 const requestedProfile=new URLSearchParams(window.location.search).get("id")
  ?? (location.hash==="#profile-view"?"eira-lindt":null);
-const profilePages={"eira-lindt":"eira.html","roxana":"roxana.html","minerva":"minerva.html","medea":"medea.html","tayere":"tayere.html","jakob-breiker":"jakob.html"};
+const profilePages={"eira-lindt":"eira.html","roxana":"roxana.html","minerva":"minerva.html","medea":"medea.html","tayere":"tayere.html","jakob-breiker":"jakob.html","matias-fredri":"matias.html"};
 if(Object.prototype.hasOwnProperty.call(profilePages,requestedProfile)){
  window.location.replace(profilePages[requestedProfile]+"#profile-view");
 }
 </script>
-<script src="assets/catalog.js?v=20261217-112" defer></script>
-<script src="assets/characters.js?v=20261217-112" defer></script>
+<script src="assets/catalog.js?v=20261219-113" defer></script>
+<script src="assets/characters.js?v=20261219-113" defer></script>
 </head>
 <body>
 <a href="#content" class="skip-link">Перейти к содержимому</a>
@@ -59,6 +59,7 @@ if(Object.prototype.hasOwnProperty.call(profilePages,requestedProfile)){
 <article class="character-tile" data-character="medea"><div class="tile-top"><div class="tile-initial">М</div><span class="tile-number">№39</span></div><div class="tile-body"><h3>Медея</h3><p>Она слышит, как поют подснежники, и носит в фонаре солнечный свет.</p><a class="ikf-member-inline" href="https://ficbook.net/authors/018a2809-c891-727d-aa53-867e71bbd113" target="_blank" rel="noopener noreferrer">КараиХамато на Фикбуке ↗</a><span class="ikf-member-inline">Участница ИКФ</span><a class="tile-cta" href="medea.html#profile-view" aria-label="Открыть досье Медея">Открыть досье ↗</a></div></article>
 <article class="character-tile" data-character="tayere"><div class="tile-top"><div class="tile-initial">Т</div><span class="tile-number">№5</span></div><div class="tile-body"><h3>Тайэре</h3><p>Она выбрала нечетный номер, чтобы обойтись без неожиданностей.</p><a class="ikf-member-inline" href="https://ficbook.net/authors/01a251b6-f243-76c3-b740-e5646dec89b1" target="_blank" rel="noopener noreferrer">Лика Атанасова на Фикбуке ↗</a><a class="tile-cta" href="tayere.html#profile-view" aria-label="Открыть досье Тайэре">Открыть досье ↗</a></div></article>
 <article class="character-tile" data-character="jakob-breiker"><div class="tile-top"><div class="tile-initial">Я</div><span class="tile-number">№27</span></div><div class="tile-body"><h3>Якоб Брейкер</h3><p>Он помнит, кто из ребят боится двойки. А ребята помнят, какой чай он любит.</p><a class="ikf-member-inline" href="https://ficbook.net/authors/7116098#content" target="_blank" rel="noopener noreferrer">Crying _wind34 на Фикбуке ↗</a><a class="tile-cta" href="jakob.html#profile-view" aria-label="Открыть досье Якоб Брейкер">Открыть досье ↗</a></div></article>
+<article class="character-tile" data-character="matias-fredri"><div class="tile-top"><div class="tile-initial">М</div><span class="tile-number">№53</span></div><div class="tile-body"><h3>Матиас Фредри</h3><p>Обычно Мат открывает дверь за два оборота ключа. Сегодня понадобился третий.</p><span class="ikf-member-inline">Автор: Mr. Niche</span><a class="tile-cta" href="matias.html#profile-view" aria-label="Открыть досье Матиас Фредри">Открыть досье ↗</a></div></article>
 </div>
  </div>
 </section>
