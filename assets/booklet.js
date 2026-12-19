@@ -4,7 +4,7 @@ const root=document.getElementById("print-stories");
 function make(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
 async function loadAuthors(){
  try{
-  const response=await fetch("./data/stories.json?v=20261219-113",{cache:"no-store"});
+  const response=await fetch("./data/stories.json?v=20261219-1131",{cache:"no-store"});
   if(!response.ok)throw Error("unavailable");
   const data=await response.json();
   if(!Array.isArray(data)||data.length===0)return;
