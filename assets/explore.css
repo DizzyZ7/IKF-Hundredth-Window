@@ -71,3 +71,22 @@
 @media (min-width:801px){
  .story-grid>.empty:nth-child(3n+1):last-child{grid-column:1/-1;min-height:auto}
 }
+
+/* Author palette: local preview only. */
+.palette{max-width:500px;margin:0 auto 32px;padding:22px 20px 18px;border:1px solid #e9c99c42;border-radius:12px;background:#112536}
+.palette h3{font-size:32px;margin:0 0 15px;color:#f6e9d9}
+.palette-row,.palette-code,.palette-options,.palette-code label{display:flex;align-items:center;justify-content:center}
+.palette-row{gap:32px}
+.palette-controls{min-width:0}
+.palette #color-preview{display:block;width:46px;flex:none;pointer-events:none}
+.palette-options{gap:6px}
+.palette-options button{display:grid;place-items:center;background:none;padding:0;width:42px;height:44px;border:0;cursor:pointer}
+.palette-options button:before{content:"";display:block;width:26px;height:26px;border-radius:50%;background:var(--swatch)}
+.palette-options button:is(:hover,[aria-pressed=true]):before{outline:1px solid var(--swatch);outline-offset:4px}
+.palette-code{flex-wrap:wrap;gap:4px 13px;color:#f4d19c;font-size:12px}
+.palette-code label{gap:6px;cursor:pointer}
+.palette-code input{width:32px;height:32px;border:0;padding:0;background:none;cursor:pointer}
+.palette-code output{font:14px monospace;color:#fff;user-select:all}
+.palette-code button{font:inherit;color:inherit;background:none;border:0;padding:10px 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.palette #color-note{color:#c4d2d8;margin:10px auto 0;max-width:350px;font-size:11px;line-height:1.6}
+@media(max-width:495px){.palette-row{flex-direction:column;gap:10px}.palette{padding:20px 10px}.palette-options{gap:2px}.palette-code{gap:0 9px}.palette h3{margin-bottom:20px}}

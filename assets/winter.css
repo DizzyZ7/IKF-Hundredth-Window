@@ -87,6 +87,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
  background:var(--window-light);
  box-shadow:0 0 5px 1px var(--window-light),0 0 14px 3px var(--window-glow);
 }
+.window.featured[data-light="custom"].deep-light{
+ background:radial-gradient(ellipse at 45% 37%,#e6f6ff66,transparent 70%),var(--window-light);
+ box-shadow:inset 0 0 4px #eaf9ff75,0 0 5px 1px #b1deffc9,0 0 12px 2px var(--window-light);
+ box-shadow:inset 0 0 4px #eaf9ff75,0 0 5px 1px color-mix(in srgb,var(--window-light),white 49%),0 0 12px 2px color-mix(in srgb,var(--window-light),#b4e6ff 32%);
+}
 .window.featured[data-light="gold"]{
  border-color:#ffdc54;
  background:radial-gradient(ellipse at 48% 38%,#fffbd0 0%,#ffe342 38%,#ffc400 68%,#db8800 100%);
@@ -142,12 +147,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .chapter-excerpt-body .chapter-finish{color:#946651;font:11px Manrope,system-ui,sans-serif}
 /* Place cards: actual cohesive miniature illustrations */
 .places-section{background:#112536}
-.places-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px}
+.places-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:36px}
 .place-card,.place-card:nth-child(2),.place-card:nth-child(3){display:flex;flex-direction:column;min-height:0;padding:0;overflow:hidden;border:1px solid #c8d9d42b;border-radius:10px;background:#1b3243}
 .place-cover{display:block;width:100%;height:auto;aspect-ratio:420/220;object-fit:cover;border-bottom:1px solid #cbd7cf25}
 .place-body{flex:1;display:flex;flex-direction:column;gap:8px;padding:25px 25px 29px}
+.place-body p{flex:1}
+@media(min-width:1031px){.place-card h3{font-size:clamp(26px,2.4vw,34px);min-height:2.1em}.place-body{padding:22px 18px}}
+@media(min-width:561px) and (max-width:1030px){.places-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .place-index{font-size:10px;color:#e5bc87;letter-spacing:.13em}
-.place-card h3{font-size:37px;color:#f6e9d9;margin:0}
+.place-card h3{color:#f6e9d9;margin:0;overflow-wrap:anywhere}
+@media(max-width:1030px){.place-card h3{font-size:clamp(27px,4.6vw,37px)}}
 .place-card p{font-size:12px;line-height:1.8;color:#bdcbd0;margin:0}
 .places-note{color:#b4c5c6;font-size:11px;margin:24px 0 0}
 .place-icon{display:none!important}
@@ -268,7 +277,7 @@ footer{background:#0b1927;border-top:1px solid #d7c5a133}
  .chapter-index small{margin:0}
  .chapter-line{display:none}
  .places-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .place-card:last-child{grid-column:span 2}
+ .place-card:last-child{grid-column:auto}
  .stories-section .section-head{flex-direction:column;align-items:start;gap:14px}
  .stories-section .section-head>p{max-width:100%}
  .story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}

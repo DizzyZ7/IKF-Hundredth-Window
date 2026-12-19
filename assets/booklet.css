@@ -31,7 +31,7 @@ hr{border:0;border-top:1px solid #c9baa5;margin:28px 0 26px}
 .lore .chapter-title{font-size:44px;margin-bottom:13px}
 .character{color:#956c5a;font-size:11px!important}
 blockquote{font:italic 22px/1.46 Georgia,serif;color:#66524a;border-left:2px solid #bb9271;padding-left:19px;margin:23px 0}
-.locations{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:26px}
+.locations{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:26px}
 .locations>div{background:#eee6d9;padding:12px;border-radius:4px;display:flex;flex-direction:column;gap:6px}
 .locations strong{font-size:12px}.locations small{font-size:10px;line-height:1.5;color:#75848a}
 .story-list{border:1px solid #d0d7d0;margin:24px 0;border-radius:5px}
