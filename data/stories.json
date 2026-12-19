@@ -194,6 +194,8 @@
     "id": "minerva",
     "characterId": "minerva",
     "window": 73,
+    "windowLight": "#50C878",
+    "windowLightName": "изумрудный",
     "floor": 7,
     "location": "Альбатрос",
     "locationId": "mayachnaya",
